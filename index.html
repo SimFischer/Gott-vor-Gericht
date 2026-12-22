@@ -85,7 +85,10 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 .fall{border-left:4px solid var(--oliv);padding:.1rem 0 .1rem 1.2rem;margin:0 0 1.25rem}.fall blockquote{font-size:1.6rem;margin:0 0 .4rem}.fall p{margin:0;max-width:none}
 details{margin:0 0 1rem}summary{color:var(--oliv);font-weight:700;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
 .akte{margin:0 0 1.5rem;padding:0;list-style:none;max-width:50rem}.akte li{border-top:1px solid var(--line);padding:.7rem 0}
-.saetze .opt{font:italic 1.35rem/1.3 var(--ser);justify-content:center}
+.aussage{border-left:4px solid var(--oliv);padding:.2rem 0 .2rem 1.4rem;margin:1.25rem 0 0}.aussage blockquote{font-size:1.8rem;line-height:1.5;margin:0}
+.satzteil{cursor:pointer;padding:.12em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration:underline dotted var(--rand) 1.5px;text-underline-offset:.22em}.satzteil[aria-disabled]{cursor:default;text-decoration:none}
+.satzteil.wahl,.satzteil.ok{background:#DDE2CE;text-decoration:none}.satzteil.ok::after{content:" ✓";font:700 1.2rem var(--sans);color:var(--oliv)}.satzteil.weg{color:var(--mut);text-decoration:line-through 1px}
+.satzteil:focus-visible{outline:3px solid var(--oliv);outline-offset:2px}
 .opt.ok{border-color:var(--oliv);box-shadow:inset 0 0 0 2px var(--oliv);background:var(--box)}.opt.ok::after{content:"✓";color:var(--oliv);font:700 1.1rem var(--sans);align-self:flex-end;margin-top:auto}
 .opt.weg{border:1px dashed var(--rand);color:var(--mut)}.opt.weg svg{opacity:.4}
 .o4 .opt{padding:.7rem .8rem}
@@ -257,6 +260,8 @@ const auf=(n,verb,rest)=>`<h2><i>${n}</i><span><b>${verb}</b> ${rest}</span></h2
 const h1=t=>`<h1 tabindex="-1">${t}</h1>`;
 /* Auswahl ohne Auflösung: erst wählen, dann prüfen. t.ok = gelöste Teile, t.weg = verworfene Antworten */
 const wahl=(feld,obj,cls="",keys=Object.keys(obj))=>{const t=S.t,ok=(t.ok||{})[feld],weg=(t.weg||{})[feld]||[];return `<div class="opts ${cls}">`+keys.map(k=>{const an=t[feld]==k;return `<button type="button" class="opt ${ok&&an?"ok":an?"wahl":weg.includes(k)?"weg":ok?"dim":""}" aria-pressed="${an}" data-a="tipp" data-v="${feld}:${k}"${ok||weg.includes(k)?" disabled":""}>${obj[k]}</button>`}).join("")+`</div>`};
+/* Aussage als Fließtext, jeder Satz antippbar */
+const aussage=z=>{const t=S.t,ok=(t.ok||{}).satz,weg=(t.weg||{}).satz||[];return `<div class="aussage"><p class="name">${z.n} sagt:</p><blockquote>„${z.s.map((s,i)=>{const an=t.satz==i,zu=ok||weg.includes(String(i));return `<span role="button" tabindex="${zu?-1:0}" class="satzteil ${ok&&an?"ok":an?"wahl":weg.includes(String(i))?"weg":""}" aria-pressed="${an}"${zu?' aria-disabled="true"':""} data-a="tipp" data-v="satz:${i}">${s}</span>`}).join(" ")}“</blockquote></div>`};
 const pruefKnopf=felder=>btn("pruef","","Prüfen","cta",!felder.every(f=>S.t[f]!=null));
 const hilfe=()=>S.t.hilfe&&S.t.hilfe.length?fb("nein",S.t.hilfe.map(x=>`<p>${x}</p>`).join("")):"";
 const stand=(wort)=>{const n=S.q.length;return (S.mal[S.v+S.i]?"<b>Kommt noch einmal dran.</b> ":"")+(n==1?`Letzte ${wort}`:`Noch ${n} ${wort}n`)};
@@ -277,7 +282,7 @@ start(){return `<h1 tabindex="-1" class="titel">Gott vor Gericht</h1><p class="u
 ${btn("go","zeugen","Verhandlung eröffnen","cta",!S.ein)}</div></div>`},
 zeugen(){const z=ZEUGEN[S.i],t=S.t;return h1("Die Zeugen der Bibel")+`<p>${stand("Aussage")}</p><div class="zeuge"><blockquote>„${z.q}“</blockquote><p class="mut">${z.o}</p></div>`+auf(1,"Bestimme","die Art des Gottesbildes.")+wahl("art",ARTEN,"o3")+auf(2,"Entscheide,","welche der drei Aussagen diese Stelle am stärksten stützt.")+wahl("akte",AKTEN,"o3")+(t.fertig?fb("ja",`<p>${z.e}</p>`)+btn("weiter","",S.q.length>1||t.fehl?"Nächste Aussage":"Weiter","cta"):hilfe()+pruefKnopf(["art","akte"]))},
  sara(){return h1("Saras Dilemma")+`<p>Die Zeugen sagen: Gott ist mächtig und gut. Aber greift er auch ein? An Saras Geschichte lässt sich das prüfen.</p>${KETTE}`+auf(1,"Entscheide:","Was sollte Sara tun?")+`<div class="opts" style="grid-template-columns:1fr 1fr">${[["v","Sie muss ihr Versprechen halten.","Ein Versprechen an Gott ist bindend."],["l","Sie ist frei, die Stelle anzunehmen.","Ein Versprechen aus Todesangst bindet nicht."]].map(([k,a,b])=>btn("sara",k,`<b>${a}</b><span>${b}</span>`,"opt "+(S.sara==k?"wahl":""))).join("")}</div>`+(S.sara?`<p class="satz">Hinter jeder Antwort steckt eine Vorstellung davon, wie Gott handelt.</p>${btn("go","gutachter","Vier Gutachten zu Sara anhören","cta")}`:"")},
- gutachter(){const z=GUTACHTER[S.i],t=S.t;return h1("Gutachten: "+z.n)+`<p>${stand("Stimme")} zu der Frage, ob Sara ihr Versprechen halten muss.</p>`+auf(1,"Markiere","den Satz, der am deutlichsten zeigt, wie Gott handelt.")+wahl("satz",Object.fromEntries(z.s.map((s,i)=>[i,s])),"saetze")+auf(2,"Ordne",`${z.n} einem Modell zu.`)+wahl("m",Object.fromEntries(Object.entries(MODELLE).map(([k,x])=>[k,`${bild(140,114,MODELLBILD[k],112)}<small>Modell ${k}</small><b>${x}</b>`])),"o4")+(t.fertig?fb("ja",`<p>${z.e}</p>`)+btn("weiter","",S.q.length>1||t.fehl?"Nächstes Gutachten":"Zum Härtetest","cta"):hilfe()+pruefKnopf(["satz","m"]))},
+ gutachter(){const z=GUTACHTER[S.i],t=S.t;return h1("Gutachten von "+z.n)+`<p>${stand("Stimme")} zu der Frage, ob Sara ihr Versprechen halten muss.</p>`+aussage(z)+auf(1,"Markiere",`in ${z.n}s Aussage den Satz, der am deutlichsten zeigt, wie Gott handelt.`)+auf(2,"Ordne",`${z.n} einem Modell zu.`)+wahl("m",Object.fromEntries(Object.entries(MODELLE).map(([k,x])=>[k,`${bild(140,114,MODELLBILD[k],112)}<small>Modell ${k}</small><b>${x}</b>`])),"o4")+(t.fertig?fb("ja",`<p>${z.e}</p>`)+btn("weiter","",S.q.length>1||t.fehl?"Nächstes Gutachten":"Zum Härtetest","cta"):hilfe()+pruefKnopf(["satz","m"]))},
  haertetest(){const t=S.t,ok=t.ok||{};return h1("Härtetest")+`<p class="satz">Ein zehnjähriges Kind erkrankt schwer und stirbt.</p><div class="legende">${Object.entries(MODELLE).map(([k,x])=>`<div>${bild(140,114,MODELLBILD[k],84)}<b>Modell ${k}</b>${x}</div>`).join("")}</div>`+auf(1,"Ordne zu:","Welche Frage bringt welches Modell in Schwierigkeiten?")+mix(Object.keys(FRAGEN),"ht").map(k=>`<div class="test"><div><blockquote>${FRAGEN[k][0]}</blockquote>${(t.falsch||[]).includes(k)?`<p><b>Noch nicht.</b> ${FRAGEN[k][1]}</p>`:""}</div>${wahl("f"+k,{1:"M 1",2:"M 2",3:"M 3",4:"M 4"},"o4")}</div>`).join("")+`<div class="row">`+(t.fertig?"":pruefKnopf(["f1","f2","f3","f4"]))+`</div>`+(t.fertig?fb("ja","<p>Jedes Modell erklärt etwas, und jedes gerät an diesem Fall an eine Grenze. Wie kann Gott allmächtig und gut sein, wenn ein Kind so stirbt? Darüber wird jetzt verhandelt.</p>")+btn("go","jonas","Zur Verhandlung","cta"):"")},
 jonas(){return `<div class="ruhe">${h1("Hans Jonas (1903–1993)")}<p>Der jüdische Philosoph emigrierte 1933 aus Deutschland. Seine Mutter wurde in Auschwitz ermordet.</p><blockquote>„Kein rettendes Wunder geschah; durch die Jahre des Auschwitz&#8209;Wütens schwieg Gott.“</blockquote><p class="mut" style="margin-bottom:2rem">Der Gottesbegriff nach Auschwitz (M6, Z.&nbsp;13)</p>${btn("go","rolle","Weiter","cta")}</div>`},
 rolle(){const fertig=Object.keys(S.log).filter(r=>S.log[r].length==4);return h1("Wen vertrittst du?")+`<p>Dieses Gespräch ist erfunden: Als in Lissabon die Erde bebte, war Leibniz seit 39 Jahren tot.</p><div class="opts o3">${Object.entries(ROLLEN).map(([k,r])=>btn("rolle",k,`<small>${r.f}</small><b>${r.n}</b><span>${r.j}</span><span>${r.d}</span>${fertig.includes(k)?`<span class="mut">Schon gespielt: ${punkte(k)} von 16 Punkten</span>`:""}`)).join("")}</div>${fertig.length?btn("go","urteil","Zum Urteil","sec"):""}<p class="mut sm" style="margin-top:1.25rem">Redebeiträge sinngemäß. Bibeltexte: Lutherbibel 2017.</p>`},
@@ -344,12 +349,13 @@ const A={
  print(){print();return 1},
  reset(){if(confirm("Wirklich neu beginnen? Dein Protokoll geht dabei verloren.")){S=neu();render(true)}return 1}
 };
-app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const {a,v}=b.dataset;if(A[a](v))return;render();
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.getAttribute("aria-disabled"))return;const {a,v}=b.dataset;if(A[a](v))return;render();
  /* Fokus und Blick zur neuen Rückmeldung führen */
  const f=[...app.querySelectorAll(".fb")].pop(),same=app.querySelector(`[data-a="${a}"][data-v="${v}"]:not(:disabled)`);
  if(same)same.focus({preventScroll:true});else if(f){f.tabIndex=-1;f.focus({preventScroll:true})}
  const ziel=["ein","uw","tipp"].includes(a)?null:a=="sara"?app.querySelector(".cta"):f||[...app.querySelectorAll("h2")].pop();if(ziel)ziel.scrollIntoView({block:"nearest"});
 });
+app.addEventListener("keydown",e=>{if(e.target.matches(".satzteil")&&(e.key=="Enter"||e.key==" ")){e.preventDefault();e.target.click()}});
 app.addEventListener("input",e=>{const f=e.target.dataset.f;if(f){S.u[f]=e.target.value;save()}});
 render();
 </script>
