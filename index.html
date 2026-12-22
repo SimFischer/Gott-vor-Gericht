@@ -74,15 +74,34 @@ button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px sol
 #balken,.schale{transition:transform .8s ease-in-out}
 .ruhe{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .ruhe blockquote{font-size:2.6rem;margin:2rem 0 .75rem}
+.szene{min-height:calc(100vh - 13rem);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.szene p{max-width:46rem}.szene .nr{font:700 1.5rem/1 var(--ser);color:var(--oliv);margin:0 0 1.5rem}.szene .nr:focus{outline:none}
+.szene .wer{font-size:1.5rem;margin:0 0 1rem}
+.szene blockquote{font-size:4rem;line-height:1.14;font-weight:600;max-width:58rem;margin:0 0 2.5rem;text-wrap:balance}
+.szene .cta{font-size:1.35rem;padding:.9rem 2.4rem}.szene .erg{font:700 3.4rem/1.1 var(--ser);margin:0 0 1rem}.szene .waage{width:22rem;margin:0 0 1rem}
+.szene .fb{text-align:left;max-width:46rem;margin-bottom:1.75rem}.szene .row{justify-content:center;margin:0}
+@keyframes rein{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}@keyframes hoch{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.szene .nr,.szene .wer{animation:hoch .35s both}.szene blockquote,.szene .erg{animation:rein .5s .25s cubic-bezier(.2,.9,.3,1.15) both}.szene .cta{animation:hoch .35s .7s both}
+.fall{border-left:4px solid var(--oliv);padding:.1rem 0 .1rem 1.2rem;margin:0 0 1.25rem}.fall blockquote{font-size:1.6rem;margin:0 0 .4rem}.fall p{margin:0;max-width:none}
+details{margin:0 0 1rem}summary{color:var(--oliv);font-weight:700;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
+.akte{margin:0 0 1.5rem;padding:0;list-style:none;max-width:50rem}.akte li{border-top:1px solid var(--line);padding:.7rem 0}
+.saetze .opt{font:italic 1.35rem/1.3 var(--ser);justify-content:center}
+.opt.ok{border-color:var(--oliv);box-shadow:inset 0 0 0 2px var(--oliv);background:var(--box)}.opt.ok::after{content:"✓";color:var(--oliv);font:700 1.1rem var(--sans);align-self:flex-end;margin-top:auto}
+.opt.weg{border:1px dashed var(--rand);color:var(--mut)}.opt.weg svg{opacity:.4}
+.o4 .opt{padding:.7rem .8rem}
+.kette{display:block;width:100%;margin:.5rem 0 1.5rem}.kette text{font:400 17px var(--sans)}.kette .k{font:700 19px var(--ser)}.kette .w{font:italic 17px var(--ser);fill:var(--oliv)}.kette .v{fill:var(--box)}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:.6rem 1.5rem;align-items:center;border-top:1px solid var(--line);padding:.8rem 0}
+.test blockquote{font-size:1.45rem;margin:0}.test .opts{margin:0;gap:.5rem}.test .opt{align-items:center;padding:.35rem;min-height:3rem}.test .opt.ok::after{display:none}.test p{margin:.3rem 0 0;font-size:1.05rem}
+.legende{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 1rem;font-size:1.05rem;line-height:1.3}.legende svg{margin-bottom:.3rem}.legende b{display:block;color:var(--oliv)}
 label{font-weight:700;display:block;margin:0 0 .35rem}
 textarea,select{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid var(--rand);border-radius:0;background:#fff;color:inherit;margin-bottom:1.2rem}
 select{min-height:3.25rem}textarea{min-height:6.5rem;resize:vertical}
 .prot section{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.2rem}
 .prot p{max-width:none}.prot ul{list-style:none;padding:0;margin:0}.prot li{margin-bottom:.8rem}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:900px){h1.titel{font-size:3.6rem}.zwei{grid-template-columns:1fr;gap:1rem}.zwei .tri{max-width:25rem;margin:auto}.buehne{grid-template-columns:minmax(0,1fr) 15rem;gap:1.5rem}.opt.modell{padding:.8rem .7rem}}
-@media(max-width:700px){header,main{padding-left:1.25rem;padding-right:1.25rem}.hd li span{display:none}.o3,.o4,.buehne{grid-template-columns:1fr}.zeuge blockquote,.ruhe blockquote{font-size:1.8rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.szene blockquote{font-size:3.2rem}.test{grid-template-columns:1fr}h1.titel{font-size:3.6rem}.zwei{grid-template-columns:1fr;gap:1rem}.zwei .tri{max-width:25rem;margin:auto}.buehne{grid-template-columns:minmax(0,1fr) 15rem;gap:1.5rem}.opt.modell{padding:.8rem .7rem}}
+@media(max-width:700px){.legende{grid-template-columns:1fr 1fr}.szene blockquote,.szene .erg{font-size:2.2rem}header,main{padding-left:1.25rem;padding-right:1.25rem}.hd li span{display:none}.o3,.o4,.buehne{grid-template-columns:1fr}.zeuge blockquote,.ruhe blockquote{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header,.noprint{display:none!important}main{padding:0}body{font-size:11pt}.prot li{break-inside:avoid}}
 </style>
 </head>
@@ -100,21 +119,24 @@ const URTEILE={
 };
 const ARTEN={p:"personal",a:"apersonal",w:"weiblich / geschlechtsneutral"};
 const AKTEN={m:"Gott ist allmächtig.",g:"Gott ist gut.",l:"Es gibt Leid."};
+/* auch = ebenfalls vertretbar; ta/tk = Hilfe zu Art und Aussage */
 const ZEUGEN=[
- {q:"Der HERR ist <b>König</b> und herrlich gekleidet.",o:"Psalm 93,1",art:"p",akte:"m",e:"Der König ist eine Person, die herrscht. Das Bild bezeugt Gottes Macht."},
- {q:"Ich will euch trösten, wie einen seine <b>Mutter</b> tröstet.",o:"Jesaja 66,13",art:"w",akte:"g",e:"Gott tröstet wie eine Mutter. Das Bild bezeugt Zuwendung und korrigiert einseitig männliche Gottesbilder."},
- {q:"Unser Gott ist ein <b>verzehrendes Feuer</b>.",o:"Hebräer 12,29",art:"a",akte:"m",e:"Feuer ist keine Person. Das Bild zeigt Gott als heilig, mächtig und unverfügbar."},
- {q:"Der HERR ist <b>mein Hirte</b>, mir wird nichts mangeln.",o:"Psalm 23,1",art:"p",akte:"g",e:"Der Hirte sorgt für die Seinen. Das Bild steht für Nähe und Fürsorge."},
- {q:"Herr, wie lange willst du <b>mich so ganz vergessen</b>?",o:"Psalm 13,2",art:"p",akte:"l",e:"Der Beter erfährt Leid und Gottes Verborgenheit, spricht Gott aber weiter als Person an."},
- {q:"Der HERR ist <b>mein Licht</b> und mein Heil; vor wem sollte ich mich fürchten?",o:"Psalm 27,1",art:"a",akte:"g",e:"Licht ist ein apersonales Bild. Es steht für Orientierung und nimmt die Angst."}
+ {q:"Der HERR ist <b>König</b> und herrlich gekleidet.",o:"Psalm 93,1",art:"p",akte:"m",ta:"Ist ein König jemand oder etwas?",tk:"Was zeichnet einen König vor allen anderen aus?",e:"Ein König ist eine Person, die herrscht. Der Psalm spricht von Gottes Macht. Dass Gott schlechthin alles kann, ist eine spätere, philosophische Zuspitzung."},
+ {q:"Ich will euch trösten, wie einen seine <b>Mutter</b> tröstet.",o:"Jesaja 66,13",art:"w",akte:"g",ta:"Personal ist das Bild auch. Eine Kategorie beschreibt es aber genauer: Wer tröstet hier?",tk:"Achte auf das Verb: Was tut Gott hier?",e:"Gott tröstet wie eine Mutter. Das Bild steht für Zuwendung und ergänzt die vielen männlichen Gottesbilder."},
+ {q:"Unser Gott ist ein <b>verzehrendes Feuer</b>.",o:"Hebräer 12,29",art:"a",akte:"m",ta:"Womit wird Gott verglichen: mit jemandem oder mit etwas?",tk:"Tröstet dieses Feuer, oder flößt es Ehrfurcht ein?",e:"Feuer ist keine Person. Das Bild zeigt Gott als heilig, mächtig und unverfügbar."},
+ {q:"Der HERR ist <b>mein Hirte</b>, mir wird nichts mangeln.",o:"Psalm 23,1",art:"p",akte:"g",ta:"Ist ein Hirte jemand oder etwas?",tk:"„Mir wird nichts mangeln“: Wie geht dieser Hirte mit seinen Schafen um?",e:"Der Hirte sorgt für die Seinen. Das Bild steht für Nähe und Fürsorge."},
+ {q:"Herr, wie lange willst du <b>mich so ganz vergessen</b>?",o:"Psalm 13,2",art:"p",akte:"l",ta:"Der Beter sagt „du“. Mit wem kann man so reden?",tk:"Wie geht es dem, der hier spricht?",e:"Der Beter leidet und fühlt sich von Gott vergessen. Trotzdem redet er ihn weiter an, und am Ende des Psalms steht Vertrauen (V.&nbsp;6)."},
+ {q:"Der HERR ist <b>mein Licht</b> und mein Heil; vor wem sollte ich mich fürchten?",o:"Psalm 27,1",art:"a",akte:"g",auch:"m",ta:"Womit wird Gott verglichen: mit jemandem oder mit etwas?",tk:"Der Beter hat keine Angst mehr. Was sagt das über Gott?",e:"Licht ist ein apersonales Bild. Gott ist dem Beter „Heil“ und nimmt ihm die Angst. Das spricht für Gottes Güte, und wer so schützt, ist auch mächtig."}
 ];
 const MODELLE={1:"Gott regiert die Welt, wie er will.",2:"Gott reagiert auf den Menschen.",3:"Gott nimmt keinen direkten Einfluss.",4:"Gott wahrt die menschliche Freiheit."};
-const FRAGEN={1:"Wenn Gott alles lenkt: Warum lenkt er dann auch dieses Leid? Und wofür ist der Mensch noch verantwortlich?",2:"Wenn Gott gutes Verhalten belohnt: Warum leidet ein Kind, das nichts falsch gemacht hat?",3:"Wenn Gott und Welt getrennt sind: Wozu braucht man Gott dann noch? Ist Beten sinnlos?",4:"Freiheit erklärt, warum Menschen einander Leid zufügen. Aber erklärt sie auch eine Krankheit?"};
+/* Härtetest: Frage zu Modell 1–4 mit Hilfe, falls falsch zugeordnet */
+const FRAGEN={1:["Dann wollte Gott, dass dieses Kind stirbt. Kann er dann noch gut sein?","Nach welchem Modell geschieht nichts ohne Gottes Willen?"],2:["Was soll ein zehnjähriges Kind getan haben, um das zu verdienen?","„Verdienen“: Nach welchem Modell hängt das Ergehen vom Verhalten ab?"],3:["Warum sollten die Eltern dann überhaupt noch beten?","Nach welchem Modell hätte ein Gebet auf den Verlauf der Krankheit keine Wirkung?"],4:["Das erklärt, warum Menschen einander schaden. Aber wer hat sich für diese Krankheit entschieden?","Welches Modell versteht das Handeln am Mitmenschen als freie Entscheidung?"]};
+/* s = Sätze der Aussage, b = Sätze, die das Modell belegen, tm = Hilfe je falsch gewähltem Modell */
 const GUTACHTER=[
- {n:"Mona",m:2,q:"Sara muss ihr Versprechen halten. Gott hat sie schließlich gerettet, weil sie bisher ein guter Mensch war. Wenn Menschen gut handeln und sich an Gott halten, hilft Gott ihnen auch.",e:"Mona sieht einen Zusammenhang von Tun und Ergehen: Gott antwortet auf das Verhalten des Menschen."},
- {n:"Marko",m:3,q:"Sara sollte selbst entscheiden, welchen Weg sie für richtig hält. Ich bezweifle nicht, dass es Gott gibt. Ich glaube aber nicht, dass er so unmittelbar in das Leben der Menschen eingreift.",e:"Marko glaubt an Gott, rechnet aber nicht mit seinem Eingreifen. Der Mensch entscheidet allein."},
- {n:"Regina",m:1,q:"Es ist letztlich egal, wie Sara sich entscheidet. Gott handelt ohnehin so, wie er es will.",e:"Bei Regina hat das Handeln des Menschen kein Gewicht. Gott allein bestimmt."},
- {n:"Raimund",m:4,q:"Sara muss ihr Versprechen nicht aus Angst vor Gott erfüllen. Gott nutzt die Todesangst eines Menschen nicht aus. Er liebt die Menschen und möchte, dass sie diese Liebe aus freier Entscheidung an andere weitergeben.",e:"Für Raimund ist der Mensch frei und handelt aus der Beziehung zu Gott am Mitmenschen."}
+ {n:"Mona",m:2,s:["Sara muss ihr Versprechen halten.","Gott hat sie schließlich gerettet, weil sie bisher ein guter Mensch war.","Wenn Menschen gut handeln und sich an Gott halten, hilft Gott ihnen auch."],b:[1,2],tm:{1:"Modell 1: Gott handelt, wie er will. Bei Mona hat Gott aber einen Anlass. Welchen?",3:"Modell 3: Gott greift nicht ein. Mona sagt aber, wer Sara gerettet hat.",4:"Modell 4: Der Mensch handelt frei, ohne auf Lohn zu schauen. Mona spricht von einer Gegenleistung."},e:"Bei Mona folgt Gottes Handeln auf das Verhalten des Menschen: Wer gut lebt, dem hilft er. Das nennt man Tun-Ergehen-Zusammenhang."},
+ {n:"Marko",m:3,s:["Sara sollte selbst entscheiden, welchen Weg sie für richtig hält.","Ich bezweifle nicht, dass es Gott gibt.","Ich glaube aber nicht, dass er so unmittelbar in das Leben der Menschen eingreift."],b:[2],tm:{1:"Modell 1: Gott lenkt alles. Was sagt Marko zu Gottes Eingreifen?",2:"Modell 2: Gott belohnt oder straft. Was sagt Marko zu Gottes Eingreifen?",4:"Frei ist der Mensch auch in Modell 4. Dort handelt er aber aus dem Glauben heraus. Spielt das bei Marko eine Rolle?"},e:"Marko glaubt an Gott, rechnet aber nicht mit seinem Eingreifen. Der Mensch entscheidet allein und trägt die Verantwortung."},
+ {n:"Regina",m:1,s:["Es ist letztlich egal, wie Sara sich entscheidet.","Gott handelt ohnehin so, wie er es will."],b:[1],tm:{2:"Modell 2: Gott richtet sich nach dem Menschen. Regina sagt, Saras Entscheidung sei egal.",3:"„Egal“ klingt nach Modell 3. Aber handelt Gott bei Regina, oder hält er sich heraus?",4:"In Modell 4 kommt es auf die freie Entscheidung an. Regina hält sie für egal."},e:"Bei Regina bestimmt allein Gott. Was Sara tut, ändert nichts daran."},
+ {n:"Raimund",m:4,s:["Sara muss ihr Versprechen nicht aus Angst vor Gott erfüllen.","Gott nutzt die Todesangst eines Menschen nicht aus.","Er liebt die Menschen und möchte, dass sie diese Liebe aus freier Entscheidung an andere weitergeben."],b:[2],tm:{1:"In Modell 1 kann der Mensch nur reagieren. Was wünscht sich Gott bei Raimund vom Menschen?",2:"In Modell 2 folgt auf falsches Verhalten Schlechtes. Raimund sagt: nicht aus Angst.",3:"Frei ist der Mensch auch in Modell 3. Dort sind Gott und Welt aber getrennt. Ist Gott bei Raimund so fern?"},e:"Bei Raimund zwingt Gott niemanden. Der Mensch antwortet frei auf Gottes Liebe, indem er anderen hilft."}
 ];
 const KARTEN={
  lissabon:["Lissabon 1755","Erdbeben, Flutwelle und Brände. Zehntausende sterben, viele beim Gottesdienst."],
@@ -127,7 +149,7 @@ const KARTEN={
  grenzen:["Die Geschöpflichkeit","Geschöpfe sind begrenzt. Sie können nicht sein wie Gott."],
  bestewelt:["Die beste aller möglichen Welten","Gott wählt aus Weisheit und Güte unter allen möglichen Welten."],
  bauweise:["Der Grenzfall","Das Beben ist Natur. Schlechte Bauweise und fehlende Hilfe sind Menschenwerk."],
- strafe:["Die Strafe Gottes","Die Katastrophe traf eine sündige Stadt."],
+ strafe:["Die Strafe Gottes","Die Katastrophe war die Strafe für die Sünden der Stadt."],
  thora:["Die Thora","Gott hat sich kundgetan. Etwas von ihm können wir verstehen."],
  schweigen:["Das Schweigen Gottes","„Kein rettendes Wunder geschah“ (M6, Z.&nbsp;13)."],
  verzicht:["Der Machtverzicht","Mit der Schöpfung beschränkt Gott sich selbst und gibt der Welt Raum."],
@@ -135,7 +157,7 @@ const KARTEN={
 };
 /* gut = trifft, ok = trifft teilweise, tipp = Hilfe bei unpassender Karte; gr[0] ist die richtige Begründung */
 const ROLLEN={
- voltaire:{n:"Voltaire",f:"Die Anklage",d:"Du greifst jede Deutung an, die dem Leid einen höheren Sinn gibt.",hand:["blick","lissabon","hoffnung","kind","ohnmacht","spott"],r:[
+ voltaire:{n:"Voltaire",f:"Die Anklage",j:"1694–1778",a:["1755 zerstört ein Erdbeben Lissabon. Voltaire schreibt ein Gedicht gegen alle, die auch das noch für gut erklären.","Wer das Leid der einen mit dem Nutzen der anderen verrechnet, verspottet die Opfer.","Ist diese Welt schon die beste, bleibt nichts zu hoffen. Voltaire will aber hoffen.","Er bestreitet nicht, dass es Gott gibt. Er bestreitet, dass sich das Leid so rechtfertigen lässt."],d:"Du greifst jede Deutung an, die dem Leid einen höheren Sinn gibt.",hand:["blick","lissabon","hoffnung","kind","ohnmacht","spott"],r:[
   {g:"Leibniz",c:"Das Böse entsteht, weil Menschen frei sind. Gott trägt dafür keine Schuld.",b:"Freiheit erklärt nicht alles Leid.",
    gut:{lissabon:"Ein Erdbeben hat kein Mensch beschlossen.",kind:"Eine Krankheit hat kein Mensch beschlossen."},ok:{},tipp:"Suche ein Leid, für das kein Mensch verantwortlich ist.",
    gr:[["Freiheit erklärt nur das moralische Übel. Für das physische Übel ist kein Mensch verantwortlich."],["Menschen sind in Wirklichkeit gar nicht frei.","Das müsstest du erst zeigen, und deine Karte belegt es nicht. Sie trifft die Reichweite des Freiheitsarguments."],["Damit ist bewiesen, dass es Gott nicht gibt.","So weit geht Voltaire nicht. Er kritisiert eine Rechtfertigung Gottes, nicht den Glauben an ihn."]]},
@@ -150,7 +172,7 @@ const ROLLEN={
    gut:{ohnmacht:"Gott ist entlastet, kann aber auch nicht helfen."},ok:{kind:"Das Beispiel enthält noch keinen Einwand gegen Jonas."},tipp:"Welche neue Frage entsteht, wenn Gott nicht allmächtig ist?",
    gr:[["Die Güte ist gerettet, aber das Vertrauen auf Gottes Hilfe geht verloren."],["Jonas gibt damit Gottes Güte auf.","Umgekehrt: Jonas hält an der Güte fest und gibt die Allmacht auf."],["Nach Jonas wollte Gott nicht eingreifen.","Jonas sagt ausdrücklich: „Nicht weil er nicht wollte, sondern weil er nicht konnte“ (M6, Z. 18)."]]}
  ]},
- leibniz:{n:"Leibniz",f:"Die Verteidigung",d:"Du hältst daran fest: Gott ist allmächtig und gut, trotz allen Leids.",hand:["strafe","blick","freiheit","bauweise","bestewelt","grenzen"],r:[
+ leibniz:{n:"Leibniz",f:"Die Verteidigung",j:"1646–1716",a:["Gott ist vollkommen weise und gut. Deshalb wählt er unter allen möglichen Welten die beste. Die beste ist nicht die vollkommene.","<b>Metaphysisches Übel:</b> Alles Geschaffene ist begrenzt. <b>Moralisches Übel:</b> Menschen tun Böses, weil sie frei sind. <b>Physisches Übel:</b> Menschen leiden, etwa durch Krankheit oder Erdbeben.","Wir sehen nur einen Ausschnitt. Nur Gott überblickt das Ganze."],d:"Du hältst daran fest: Gott ist allmächtig und gut, trotz allen Leids.",hand:["strafe","blick","freiheit","bauweise","bestewelt","grenzen"],r:[
   {g:"Voltaire",c:"Menschen lügen, quälen und töten. Warum lässt ein guter Gott das zu?",b:"Moralisches Übel ist die Kehrseite der Freiheit.",
    gut:{freiheit:"Voltaire spricht vom moralischen Übel. Leibniz erklärt es mit der Freiheit."},ok:{grenzen:"Menschen sind begrenzt und machen Fehler. Das bewusste Böse erklärt die Freiheit aber genauer."},tipp:"Hier geht es um Leid, das Menschen verursachen.",
    gr:[["Wer frei handeln soll, muss auch falsch handeln können. Verhindert Gott jede böse Tat, ist fraglich, ob der Mensch noch frei ist."],["Gott will, dass Menschen Böses tun.","Damit gibst du Gottes Güte auf. Leibniz will sie verteidigen: Gott lässt das Böse zu, er will es nicht."],["Freiheit erklärt jedes Leid, auch Krankheiten.","Das geht zu weit. Freiheit erklärt nur das moralische Übel."]]},
@@ -158,19 +180,19 @@ const ROLLEN={
    gut:{grenzen:"Damit erklärst du das metaphysische Übel: Begrenztheit gehört zu allem Geschaffenen."},ok:{bestewelt:"Richtig ist: Gott wählt die beste Welt. Aber warum enthält selbst sie Übel? Das bleibt noch offen.",freiheit:"Freiheit erklärt einen Teil des Übels. Der Einwand fragt aber nach jedem Übel."},tipp:"Was unterscheidet alles Geschaffene von Gott?",
    gr:[["Alles Geschaffene ist begrenzt. Deshalb enthält auch die beste mögliche Welt Übel."],["Unsere Welt ist vollkommen, wir beklagen uns nur zu viel.","Leibniz nennt die Welt die beste mögliche, nicht vollkommen."],["Gott wurde gezwungen, genau diese Welt zu schaffen.","Für Leibniz gibt es keinen äußeren Zwang. Gottes Wahl folgt aus seiner eigenen Weisheit und Güte."]]},
   {g:"Voltaire",c:"In Lissabon starben Menschen mitten im Gottesdienst. Welchen Sinn soll das haben?",b:"Dass wir keinen Sinn erkennen, heißt nicht, dass es keinen gibt.",
-   gut:{blick:"Das ist Leibniz’ Antwort auf scheinbar sinnloses Leid."},ok:{bauweise:"Ein Teil der Folgen hat menschliche Ursachen. Das Beben selbst ist damit aber nicht erklärt."},nix:{strafe:"Eine Strafe würde Gottes Güte infrage stellen. Leibniz argumentiert anders."},tipp:"Wer könnte den Sinn überhaupt beurteilen?",
-   gr:[["Nur Gott überblickt das Ganze. Aus unserer Sicht lässt sich nicht beweisen, dass das Leid sinnlos ist."],["Die Toten hatten ihr Schicksal verdient.","Leibniz deutet Leid hier nicht als Strafe. So wäre auch Gottes Güte beschädigt."],["Der Sinn liegt darin, dass Handwerker Arbeit bekommen.","Diesen Trost kritisiert Voltaire als Verhöhnung der Opfer."]],
+   gut:{blick:"Das ist Leibniz’ Antwort auf scheinbar sinnloses Leid."},ok:{bauweise:"Ein Teil der Folgen hat menschliche Ursachen. Das Beben selbst ist damit aber nicht erklärt."},nix:{strafe:"Leibniz kennt zwar den Gedanken, dass Leid auch Strafe sein kann. Warum es unschuldige Kinder traf, erklärt er damit aber nicht."},tipp:"Wer könnte den Sinn überhaupt beurteilen?",
+   gr:[["Nur Gott überblickt das Ganze. Aus unserer Sicht lässt sich nicht beweisen, dass das Leid sinnlos ist."],["Die Toten hatten ihr Schicksal verdient.","Unter den Toten waren auch Kinder. Welche Schuld sollten sie gehabt haben? Leibniz’ stärkeres Argument ist unser begrenzter Blick."],["Der Sinn liegt darin, dass Handwerker Arbeit bekommen.","Diesen Trost kritisiert Voltaire als Verhöhnung der Opfer."]],
    plus:"Das ist logisch möglich, aber nicht beweisbar und für Betroffene kein Trost."},
   {g:"Jonas",c:"Ein Gott, der gut und allmächtig ist und die Welt so duldet, wäre völlig unverstehbar. Also muss die Allmacht fallen.",b:"Güte und Allmacht lassen sich zusammen denken.",
    gut:{bestewelt:"Leibniz hält an beiden Eigenschaften fest."},ok:{blick:"Der Hinweis auf unsere Grenzen hilft, kommt Jonas’ Vorwurf der Unverstehbarkeit aber auch entgegen."},tipp:"Welche Karte verbindet Gottes Macht mit seiner Güte?",
    gr:[["Gottes Wahl hat einen verstehbaren Grund, nämlich seine Weisheit und Güte. Nur die Einzelheiten überblicken wir nicht."],["Gott ist allmächtig, aber nicht gut.","Damit gibst du die Güte auf. Leibniz will beides bewahren."],["Das Leid gibt es gar nicht, es ist nur Einbildung.","Leibniz bestreitet das Leid nicht. Er unterscheidet sogar drei Arten des Übels."]]}
  ]},
- jonas:{n:"Hans Jonas",f:"Der dritte Weg",d:"Du hältst an Gottes Güte fest und gibst dafür seine Allmacht auf.",hand:["gerechte","blick","thora","strafe","verzicht","schweigen"],r:[
+ jonas:{n:"Hans Jonas",f:"Der dritte Weg",j:"1903–1993",a:["Gott hat sich in der Thora kundgetan. Er kann also nicht völlig unverstehbar sein.","Allmächtig, gut und verstehbar zugleich kann Gott nach Auschwitz nicht sein. Jonas gibt die Allmacht auf.","Gott hat bei der Schöpfung auf Macht verzichtet, damit die Welt und der Mensch eigenständig sein können.","Jonas nennt seine Überlegungen selbst „Gestammel“ (M6, Z.&nbsp;25). Einen Beweis will er nicht liefern."],d:"Du hältst an Gottes Güte fest und gibst dafür seine Allmacht auf.",hand:["gerechte","blick","thora","strafe","verzicht","schweigen"],r:[
   {g:"Leibniz",c:"Gott bleibt gut und allmächtig. Wir durchschauen seine Gründe nur nicht.",b:"Ein völlig unverstehbarer Gott ist keine Lösung.",
    gut:{thora:"Das ist Jonas’ Ausgangspunkt: Gott hat sich kundgetan, also muss er in gewissem Grad verstehbar sein."},ok:{schweigen:"Das Schweigen Gottes ist der Anlass für Jonas’ Frage. Gegen die Unverstehbarkeit brauchst du aber ein anderes Argument."},nix:{blick:"Diese Karte stützt Leibniz, nicht dich."},tipp:"Warum darf Gott nach jüdischer Lehre nicht völlig rätselhaft bleiben?",
    gr:[["Soll Gott verstehbar und gut sein, dann ist das Übel nur erklärbar, wenn er nicht allmächtig ist."],["Menschen können Gott vollständig verstehen.","Jonas schränkt ein: „nicht vollständig natürlich, aber etwas von ihm“ (M6, Z. 6)."],["Gott ist allmächtig, aber nicht gut.","Jonas entscheidet umgekehrt: Die Güte bleibt, die Allmacht fällt."]]},
   {g:"Voltaire",c:"Wo war Gott, als die Menschen ihn am nötigsten brauchten?",b:"Gott griff nicht ein, weil er nicht konnte.",
-   gut:{schweigen:"Jonas sagt ausdrücklich, dass Gott schwieg."},ok:{verzicht:"Das ist der Grund für Gottes Schweigen. Zuerst musst du aber anerkennen, dass die Rettung ausblieb.",gerechte:"Das zeigt, woher Hilfe kam, beantwortet aber nicht die Frage nach Gott."},tipp:"Was sagt Jonas über Gott in Auschwitz?",
+   gut:{verzicht:"Das ist der Grund für Gottes Ohnmacht: Wer Freiheit zulässt, verzichtet auf Macht (M6, Z.&nbsp;19)."},ok:{schweigen:"Damit zeigst du, dass Gott nicht eingriff. Warum er es nicht konnte, ist noch offen.",gerechte:"Das zeigt, woher Hilfe kam, beantwortet aber nicht die Frage nach Gott."},tipp:"Warum konnte Gott nach Jonas nicht eingreifen?",
    gr:[["Gottes Schweigen war kein fehlender Wille, sondern fehlende Macht. So bleibt seine Güte gewahrt."],["Gott wollte die Menschen prüfen.","Dann hätte Gott das Leid gewollt. Jonas weist genau das zurück."],["Gott hat durch Wunder gerettet, man muss sie nur erkennen.","Jonas sagt das Gegenteil: Die Wunder kamen „von Menschen allein“ (M6, Z. 14)."]]},
   {g:"Leibniz",c:"Ein Gott ohne Allmacht ist kein Gott mehr. Er wäre schon immer schwach gewesen.",b:"Gottes Ohnmacht ist ein freiwilliger Verzicht.",
    gut:{verzicht:"Die Schöpfung war nach Jonas ein Akt höchster Souveränität: Gott willigt ein, nicht länger absolut zu sein."},ok:{thora:"Die Thora sichert, dass Gott verstehbar ist. Sie erklärt aber nicht, warum er keine Macht mehr ausübt."},tipp:"Wie kam es nach Jonas dazu, dass Gott nicht allmächtig ist?",
@@ -213,9 +235,19 @@ const KARTENBILD={
 /* Trilemma im Kleinen: die Ecke, die das Urteil aufgibt, ist offen */
 const URTEILBILD=k=>{const e=[["allmacht",30,8],["guete",8,46],["sinn",52,46]];return bild(60,54,`<path d="M30 8 L52 46 H8 Z"/>`+e.map(([n,x,y])=>n==k?`<circle class="o d" style="fill:#fff" cx="${x}" cy="${y}" r="7"/>`:`<circle style="fill:var(--ink)" cx="${x}" cy="${y}" r="3"/>`).join(""),60)};
 const TRILEMMA=`<svg class="tri" viewBox="0 0 400 290" width="100%" role="img" aria-label="Dreieck mit den drei Aussagen: Gott ist allmächtig. Gott ist gut. Es gibt Leid."><path d="M200 34 L340 250 H60 Z"/><text x="200" y="22" style="font-size:20px">Gott ist allmächtig.</text><text x="70" y="277" style="font-size:20px">Gott ist gut.</text><text x="330" y="277" style="font-size:20px">Es gibt Leid.</text><text x="200" y="178" style="font:italic 19px var(--ser);fill:var(--oliv)">Wie passt</text><text x="200" y="202" style="font:italic 19px var(--ser);fill:var(--oliv)">das zusammen?</text></svg>`;
+const KETTE=(()=>{const box=(x,y,w,t,u,c="")=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="66"/><text class="k" x="${x+w/2}" y="${y+28}">${t}</text><text x="${x+w/2}" y="${y+50}">${u}</text>`;
+return `<svg class="kette" viewBox="-1 30 1002 312" role="img" aria-label="Fährunglück, kaum Überlebenschance. In Todesangst betet Sara und verspricht Gott, armen Kranken zu helfen. Kurz darauf wird sie gerettet, als Einzige. Danach bietet ihr eine Klinik eine Stelle an. Nun stehen Versprechen und eigenes Leben gegeneinander.">
+${box(0,34,190,"Fährunglück","kaum Überlebenschance")}${F(190,67,270,67)}<text class="w" x="229" y="55">Todesangst</text>
+${box(270,34,190,"Gebet","Versprechen an Gott","v o")}${F(460,67,540,67)}<text class="w" x="499" y="55">kurz darauf</text>
+${box(540,34,190,"Rettung","als einzige Überlebende")}${F(730,67,810,67)}<text class="w" x="769" y="55">zu Hause</text>
+${box(810,34,190,"Angebot","Stelle in guter Klinik")}
+${F(365,100,365,232)}<text class="w" x="372" y="172" style="text-anchor:start">bindet sie?</text>${F(905,100,905,232)}<text class="w" x="898" y="172" style="text-anchor:end">ermöglicht</text>
+<path class="o d" d="M590 100 C580 145 510 150 470 108"/>${F(478,117,466,103,"o")}<text class="w" x="545" y="162">Hat Gott sie erhört?</text>
+${box(230,232,270,"Versprechen halten","zu einer Hilfsorganisation gehen","v o")}${box(730,232,270,"Eigenes Leben","Klinik und Hochzeit")}
+${F(615,265,505,265)}${F(615,265,725,265)}<text class="k" x="615" y="248" style="fill:var(--oliv)">Sara</text>${P(615,290,.95)}</svg>`})();
 /* ========== SPIEL ========== */
-const KEY="gott-vor-gericht",app=document.getElementById("app");
-const neu=()=>({v:"start",i:0,seed:Math.random()*1e9|0,ein:null,z:{},g:{},role:null,cur:{},log:{},u:{}});
+const KEY="gott-vor-gericht-3",app=document.getElementById("app");
+const neu=()=>({v:"start",i:0,q:[],mal:{},t:{},sara:"",seed:Math.random()*1e9|0,ein:null,role:null,cur:{},log:{},u:{}});
 let S;try{S=JSON.parse(sessionStorage.getItem(KEY))||neu()}catch(e){S=neu()}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -223,13 +255,17 @@ function mix(arr,tag){let h=S.seed;for(const c of tag)h=(h*31+c.charCodeAt(0))|0
 const btn=(act,val,html,cls="opt",dis)=>`<button type="button" class="${cls}" data-a="${act}" data-v="${esc(val)}"${dis?" disabled":""}>${html}</button>`;
 const auf=(n,verb,rest)=>`<h2><i>${n}</i><span><b>${verb}</b> ${rest}</span></h2>`;
 const h1=t=>`<h1 tabindex="-1">${t}</h1>`;
-/* Auswahl mit Auflösung: ans = gewählte Antwort, right = richtige */
-const wahl=(act,obj,ans,right,cls="")=>`<div class="opts ${cls}">`+Object.keys(obj).map(k=>btn(act,k,obj[k],"opt "+(ans?(k==right?"ja":k==ans?"nein":"dim"):""),!!ans)).join("")+`</div>`;
+/* Auswahl ohne Auflösung: erst wählen, dann prüfen. t.ok = gelöste Teile, t.weg = verworfene Antworten */
+const wahl=(feld,obj,cls="",keys=Object.keys(obj))=>{const t=S.t,ok=(t.ok||{})[feld],weg=(t.weg||{})[feld]||[];return `<div class="opts ${cls}">`+keys.map(k=>{const an=t[feld]==k;return `<button type="button" class="opt ${ok&&an?"ok":an?"wahl":weg.includes(k)?"weg":ok?"dim":""}" aria-pressed="${an}" data-a="tipp" data-v="${feld}:${k}"${ok||weg.includes(k)?" disabled":""}>${obj[k]}</button>`}).join("")+`</div>`};
+const pruefKnopf=felder=>btn("pruef","","Prüfen","cta",!felder.every(f=>S.t[f]!=null));
+const hilfe=()=>S.t.hilfe&&S.t.hilfe.length?fb("nein",S.t.hilfe.map(x=>`<p>${x}</p>`).join("")):"";
+const stand=(wort)=>{const n=S.q.length;return (S.mal[S.v+S.i]?"<b>Kommt noch einmal dran.</b> ":"")+(n==1?`Letzte ${wort}`:`Noch ${n} ${wort}n`)};
 const fb=(cls,html,lab)=>`<div class="fb ${cls}" role="status"><p class="lab">${lab||{ja:"Richtig",halb:"Teilweise richtig",nein:"Noch nicht"}[cls]}</p>${html}</div>`;
+const vertagt=()=>S.v=="runde"||S.v=="ende"?Object.keys(S.mal).filter(k=>k.startsWith("runde")&&!(S.log[S.role]||[]).some(x=>"runde"+x.i==k)).length:0;
 const punkte=r=>(S.log[r]||[]).reduce((a,x)=>a+x.p,0);
 
 function waage(){
- const l=S.log[S.role]||[],a=punkte(S.role),v=l.length*4-a,w=Math.max(-14,Math.min(14,(v-a)*1.3)),dy=Math.sin(w*Math.PI/180)*90;
+ const l=S.log[S.role]||[],a=punkte(S.role),v=(l.length+vertagt())*4-a,w=Math.max(-14,Math.min(14,(v-a)*1.3)),dy=Math.sin(w*Math.PI/180)*90;
  const sch=(x,y,t,n)=>`<g class="schale" style="transform:translateY(${y}px)"><path d="M${x} 36 l-22 50 M${x} 36 l22 50 M${x-32} 86 h64"/><text x="${x}" y="106" style="font-size:17px">${t}</text><text x="${x}" y="127" style="font-size:19px;fill:var(--oliv)">${n}</text></g>`;
  return `<div class="waage"><svg viewBox="0 0 280 190" role="img" aria-label="Waage: ${a} Punkte für dich, ${v} für die Gegenseite"><path d="M140 14 V160 M140 160 l12 20 h-24 Z"/><g id="balken" style="transform-origin:140px 36px;transform:rotate(${w}deg)"><path d="M50 36 H230"/></g>${sch(50,-dy,ROLLEN[S.role].n.split(" ").pop(),a)}${sch(230,dy,"Gegenseite",v)}</svg></div>`;
 }
@@ -239,50 +275,70 @@ start(){return `<h1 tabindex="-1" class="titel">Gott vor Gericht</h1><p class="u
 <div class="zwei"><div><p>Lässt sich der Glaube an einen guten und allmächtigen Gott angesichts des Leids in der Welt rechtfertigen?</p>${TRILEMMA}</div>
 <div><h2 style="margin-top:0"><span><b>Fälle</b> ein vorläufiges Urteil: Wo würdest du heute ansetzen?</span></h2><div class="opts">${urteilKarten("ein",S.ein)}</div>
 ${btn("go","zeugen","Verhandlung eröffnen","cta",!S.ein)}</div></div>`},
-zeugen(){const z=ZEUGEN[S.i],a=S.z[S.i]||{};let h=h1("Die Zeugen der Bibel")+`<p>Zeugenaussage ${S.i+1} von ${ZEUGEN.length}</p>`+`<div class="zeuge"><blockquote>„${z.q}“</blockquote><p class="mut">${z.o}</p></div>`+auf(1,"Bestimme","die Art des Gottesbildes.")+wahl("zart",ARTEN,a.art,z.art,"o3");
-if(a.art){h+=auf(2,"Entscheide,","welche der drei Aussagen diese Stelle am stärksten stützt.")+wahl("zakte",AKTEN,a.akte,z.akte,"o3")}
-if(a.akte){h+=fb(a.art==z.art&&a.akte==z.akte?"ja":"halb",`<p>${z.e}</p>`)+btn("weiter","",S.i<ZEUGEN.length-1?"Nächste Aussage":"Zu den Gutachten","cta")}return h},
-gutachter(){const z=GUTACHTER[S.i],a=S.g[S.i]||{};let h=h1("Die Gutachten")+`<p>Wie wirkt Gott in der Welt? Stimme ${S.i+1} von ${GUTACHTER.length} zu Saras Dilemma</p>`+`<p class="name">${z.n}</p><p>${z.q}</p>`+auf(1,"Ordne",`${z.n} einem der vier Modelle zu.`)+wahl("gm",Object.fromEntries(Object.entries(MODELLE).map(([k,t])=>[k,`${bild(140,114,MODELLBILD[k])}<small>Modell ${k}</small><b>${t}</b>`])),a.m,z.m,"o4");
-if(a.m){h+=fb(a.m==z.m?"ja":"nein",`<p>${z.e}</p>`)+`<p class="satz" style="margin-top:2rem">Ein zehnjähriges Kind erkrankt schwer und stirbt.</p>`+auf(2,"Wähle",`die Frage, die Modell ${z.m} jetzt in Schwierigkeiten bringt.`)+`<div class="opts">${mix(Object.keys(FRAGEN),"f"+S.i).map(k=>btn("gf",k,FRAGEN[k],"opt "+(a.f?(k==z.m?"ja":k==a.f?"nein":"dim"):""),!!a.f)).join("")}</div>`}
-if(a.f){h+=fb(a.f==z.m?"ja":"halb",`<p>${a.f==z.m?"Diese Frage trifft Modell "+z.m+".":"Diese Frage richtet sich an Modell "+a.f+"."}</p>`)+btn("weiter","",S.i<GUTACHTER.length-1?"Nächstes Gutachten":"Weiter","cta")}return h},
+zeugen(){const z=ZEUGEN[S.i],t=S.t;return h1("Die Zeugen der Bibel")+`<p>${stand("Aussage")}</p><div class="zeuge"><blockquote>„${z.q}“</blockquote><p class="mut">${z.o}</p></div>`+auf(1,"Bestimme","die Art des Gottesbildes.")+wahl("art",ARTEN,"o3")+auf(2,"Entscheide,","welche der drei Aussagen diese Stelle am stärksten stützt.")+wahl("akte",AKTEN,"o3")+(t.fertig?fb("ja",`<p>${z.e}</p>`)+btn("weiter","",S.q.length>1||t.fehl?"Nächste Aussage":"Weiter","cta"):hilfe()+pruefKnopf(["art","akte"]))},
+ sara(){return h1("Saras Dilemma")+`<p>Die Zeugen sagen: Gott ist mächtig und gut. Aber greift er auch ein? An Saras Geschichte lässt sich das prüfen.</p>${KETTE}`+auf(1,"Entscheide:","Was sollte Sara tun?")+`<div class="opts" style="grid-template-columns:1fr 1fr">${[["v","Sie muss ihr Versprechen halten.","Ein Versprechen an Gott ist bindend."],["l","Sie ist frei, die Stelle anzunehmen.","Ein Versprechen aus Todesangst bindet nicht."]].map(([k,a,b])=>btn("sara",k,`<b>${a}</b><span>${b}</span>`,"opt "+(S.sara==k?"wahl":""))).join("")}</div>`+(S.sara?`<p class="satz">Hinter jeder Antwort steckt eine Vorstellung davon, wie Gott handelt.</p>${btn("go","gutachter","Vier Gutachten zu Sara anhören","cta")}`:"")},
+ gutachter(){const z=GUTACHTER[S.i],t=S.t;return h1("Gutachten: "+z.n)+`<p>${stand("Stimme")} zu der Frage, ob Sara ihr Versprechen halten muss.</p>`+auf(1,"Markiere","den Satz, der am deutlichsten zeigt, wie Gott handelt.")+wahl("satz",Object.fromEntries(z.s.map((s,i)=>[i,s])),"saetze")+auf(2,"Ordne",`${z.n} einem Modell zu.`)+wahl("m",Object.fromEntries(Object.entries(MODELLE).map(([k,x])=>[k,`${bild(140,114,MODELLBILD[k],112)}<small>Modell ${k}</small><b>${x}</b>`])),"o4")+(t.fertig?fb("ja",`<p>${z.e}</p>`)+btn("weiter","",S.q.length>1||t.fehl?"Nächstes Gutachten":"Zum Härtetest","cta"):hilfe()+pruefKnopf(["satz","m"]))},
+ haertetest(){const t=S.t,ok=t.ok||{};return h1("Härtetest")+`<p class="satz">Ein zehnjähriges Kind erkrankt schwer und stirbt.</p><div class="legende">${Object.entries(MODELLE).map(([k,x])=>`<div>${bild(140,114,MODELLBILD[k],84)}<b>Modell ${k}</b>${x}</div>`).join("")}</div>`+auf(1,"Ordne zu:","Welche Frage bringt welches Modell in Schwierigkeiten?")+mix(Object.keys(FRAGEN),"ht").map(k=>`<div class="test"><div><blockquote>${FRAGEN[k][0]}</blockquote>${(t.falsch||[]).includes(k)?`<p><b>Noch nicht.</b> ${FRAGEN[k][1]}</p>`:""}</div>${wahl("f"+k,{1:"M 1",2:"M 2",3:"M 3",4:"M 4"},"o4")}</div>`).join("")+`<div class="row">`+(t.fertig?"":pruefKnopf(["f1","f2","f3","f4"]))+`</div>`+(t.fertig?fb("ja","<p>Jedes Modell erklärt etwas, und jedes gerät an diesem Fall an eine Grenze. Wie kann Gott allmächtig und gut sein, wenn ein Kind so stirbt? Darüber wird jetzt verhandelt.</p>")+btn("go","jonas","Zur Verhandlung","cta"):"")},
 jonas(){return `<div class="ruhe">${h1("Hans Jonas (1903–1993)")}<p>Der jüdische Philosoph emigrierte 1933 aus Deutschland. Seine Mutter wurde in Auschwitz ermordet.</p><blockquote>„Kein rettendes Wunder geschah; durch die Jahre des Auschwitz&#8209;Wütens schwieg Gott.“</blockquote><p class="mut" style="margin-bottom:2rem">Der Gottesbegriff nach Auschwitz (M6, Z.&nbsp;13)</p>${btn("go","rolle","Weiter","cta")}</div>`},
-rolle(){const fertig=Object.keys(S.log).filter(r=>S.log[r].length==4);return h1("Wen vertrittst du?")+`<p>Du antwortest auf vier Einwände, jeweils mit einer Beweiskarte und einer Begründung.</p><div class="opts o3">${Object.entries(ROLLEN).map(([k,r])=>btn("rolle",k,`<small>${r.f}</small><b>${r.n}</b><span>${r.d}</span>${fertig.includes(k)?`<span class="mut">Schon gespielt: ${punkte(k)} von 16 Punkten</span>`:""}`)).join("")}</div>${fertig.length?btn("go","urteil","Zum Urteil","sec"):""}<p class="mut sm" style="margin-top:1.25rem">Redebeiträge sinngemäß. Bibeltexte: Lutherbibel 2017.</p>`},
-runde(){const R=ROLLEN[S.role],q=R.r[S.i],c=S.cur,done=c.fertig;
-let h=`<div class="buehne"><div>${h1(`Einwand ${S.i+1} von 4`)}<p class="name">${q.g}</p><blockquote>${q.c}</blockquote><p><b>Deine Behauptung als ${R.n}:</b> ${q.b}</p></div>${waage()}</div>`;
-if(!c.ok){h+=auf(1,"Wähle","die Beweiskarte, die deine Behauptung am besten belegt.")+(c.msg?fb(c.halb?"halb":"nein",`<p>${c.msg}</p>`+(c.halb?`<div class="row">${btn("bleib","","Bei dieser Karte bleiben","sec")}</div>`:"")):"")+`<div class="opts o3">${R.hand.map(k=>btn("karte",k,`${bild(140,66,KARTENBILD[k],124)}<b>${KARTEN[k][0]}</b><span>${KARTEN[k][1]}</span>`,"opt karte "+((c.weg||[]).includes(k)?"dim":""),(c.weg||[]).includes(k))).join("")}</div>`}
-else{h+=`<p><b>Dein Beleg:</b> ${KARTEN[c.k][0]}. ${KARTEN[c.k][1]}</p>`+fb(c.halb?"halb":"ja",`<p>${c.msg}</p>`,c.halb?"":"Passende Karte")+auf(2,"Wähle","die Begründung, die deine Behauptung trägt.")+(c.gmsg?fb("nein",`<p>${c.gmsg}</p>`):"")+`<div class="opts">${mix(["0","1","2"],S.role+S.i).map(k=>btn("grund",k,q.gr[k][0],"opt "+(done?(k=="0"?"ja":"dim"):(c.gweg||[]).includes(k)?"nein":""),done||(c.gweg||[]).includes(k))).join("")}</div>`;
-if(done)h+=fb("ja",`<p>${c.p} von 4 Punkten</p>${q.plus?`<p>${q.plus}</p>`:""}`)+btn("weiter","",S.i<3?"Nächster Einwand":"Verhandlung beenden","cta")}return h},
-ende(){const p=punkte(S.role),R=ROLLEN[S.role],offen=Object.keys(ROLLEN).filter(k=>!(S.log[k]||[]).length);
-return h1("Ende der Verhandlung")+`<div class="buehne"><div><p>${R.n}: <b>${p} von 16 Punkten</b></p></div>${waage()}</div>
+rolle(){const fertig=Object.keys(S.log).filter(r=>S.log[r].length==4);return h1("Wen vertrittst du?")+`<p>Dieses Gespräch ist erfunden: Als in Lissabon die Erde bebte, war Leibniz seit 39 Jahren tot.</p><div class="opts o3">${Object.entries(ROLLEN).map(([k,r])=>btn("rolle",k,`<small>${r.f}</small><b>${r.n}</b><span>${r.j}</span><span>${r.d}</span>${fertig.includes(k)?`<span class="mut">Schon gespielt: ${punkte(k)} von 16 Punkten</span>`:""}`)).join("")}</div>${fertig.length?btn("go","urteil","Zum Urteil","sec"):""}<p class="mut sm" style="margin-top:1.25rem">Redebeiträge sinngemäß. Bibeltexte: Lutherbibel 2017.</p>`},
+akte(){const R=ROLLEN[S.role];return h1("Deine Position: "+R.n)+`<ul class="akte">${R.a.map(x=>`<li>${x}</li>`).join("")}</ul><p>Vier Einwände kommen auf dich zu. Belege deine Antwort mit einer Karte und begründe sie. Beim zweiten Fehler geht der Einwand an die Gegenseite und kommt am Ende noch einmal.</p>${btn("los","","Verhandlung beginnen","cta")}`},
+ runde(){const R=ROLLEN[S.role],q=R.r[S.i],c=S.cur,n=S.log[S.role].length,nochmal=S.mal["runde"+S.i];
+ if(!c.da)return `<div class="szene"><h1 tabindex="-1" class="nr">${nochmal?"Der Einwand kommt zurück":n+vertagt()?"Nächster Einwand":"Erster Einwand"}</h1><p class="wer"><b>${q.g}</b> widerspricht:</p><blockquote>${q.c}</blockquote>${btn("da","","Antworten","cta")}</div>`;
+ if(c.fertig)return `<div class="szene"><h1 tabindex="-1" class="erg">${c.verl?"Der Punkt geht an "+q.g+".":"Gut gekontert!"}</h1>${waage()}${c.verl?`<div class="fb nein"><p>${c.verl}</p><p>Der Einwand kommt am Ende noch einmal.</p></div>`:`<div class="fb ja"><p class="lab">+ ${c.p} ${c.p==1?"Punkt":"Punkte"}</p><p>${q.gr[0][0]}</p>${q.plus?`<p><b>Aber:</b> ${q.plus}</p>`:""}</div>`}${btn("weiter","",S.q.length>1||c.verl?"Nächster Einwand":"Verhandlung beenden","cta")}</div>`;
+ const tag=S.role+S.i+(nochmal||0);
+ let h=`<h1 tabindex="-1" style="font-size:1.6rem">Deine Antwort an ${q.g}</h1><div class="fall"><blockquote>${q.c}</blockquote><p><b>Du behauptest als ${R.n}:</b> ${q.b}</p></div>`;
+ if(!c.ok)h+=auf(1,"Wähle","die Karte, die deine Behauptung am besten belegt.")+(c.msg?fb(c.halb?"halb":"nein",`<p>${c.msg}</p>`+(c.halb?`<div class="row">${btn("bleib","","Bei dieser Karte bleiben (1 Punkt)","sec")}</div>`:"")):"")+`<div class="opts o3">${mix(R.hand,tag).map(k=>btn("karte",k,`${bild(140,66,KARTENBILD[k],124)}<b>${KARTEN[k][0]}</b><span>${KARTEN[k][1]}</span>`,"opt "+((c.weg||[]).includes(k)?"weg":""),(c.weg||[]).includes(k))).join("")}</div>`;
+ else h+=`<div class="fb ja"><p class="lab">Dein Beleg: ${KARTEN[c.k][0]}</p><p>${c.msg}</p></div>`+auf(2,"Wähle","die Begründung, die deine Behauptung trägt.")+(c.gmsg?fb("nein",`<p>${c.gmsg}</p>`,q.g+" kontert"):"")+`<div class="opts">${mix(["0","1","2"],tag).map(k=>btn("grund",k,q.gr[k][0],"opt "+((c.gweg||[]).includes(k)?"weg":""),(c.gweg||[]).includes(k))).join("")}</div>`;
+ return h+`<details><summary>Position von ${R.n} nachlesen</summary><ul class="akte">${R.a.map(x=>`<li>${x}</li>`).join("")}</ul></details>`},
+ ende(){const p=punkte(S.role),R=ROLLEN[S.role],offen=Object.keys(ROLLEN).filter(k=>!(S.log[k]||[]).length),l=S.log[S.role];
+ return h1(p>=13?R.n+" überzeugt das Gericht.":p>=9?R.n+" behauptet sich.":"Die Gegenseite war stark.")+`<div class="buehne"><div><p><b>${p} von 16 Punkten</b></p><ul class="akte">${l.map(x=>`<li><b>${x.p} von 4</b> · ${R.r[x.i].b}</li>`).join("")}</ul></div>${waage()}</div>
 <div class="row">${btn("go","rolle",offen.length?"Seite wechseln":"Noch einmal vertreten",offen.length?"cta":"sec")}${btn("go","urteil","Zum Urteil",offen.length?"sec":"cta")}</div>`},
-urteil(){const u=S.u,args=Object.keys(S.log).flatMap(r=>S.log[r].map((x,i)=>[r+i,ROLLEN[r].n+": "+ROLLEN[r].r[i].b]));
+urteil(){const u=S.u,args=Object.keys(S.log).flatMap(r=>S.log[r].map(x=>[r+x.i,ROLLEN[r].n+": "+ROLLEN[r].r[x.i].b]));
 const sel=(id,l)=>`<label for="${id}">${l}</label><select id="${id}" data-f="${id}"><option value="">Bitte wählen</option>${args.map(([k,t])=>`<option value="${k}"${u[id]==k?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
 return h1("Das Urteil")+`<p>An welcher Stelle muss man ansetzen?</p><div class="opts" style="grid-template-columns:1fr 1fr">${urteilKarten("uw",u.w)}</div>`+(u.w?fb("halb",`<p>${URTEILE[u.w].p}</p>`,"Der Preis dieses Urteils")+auf(1,"Wäge ab,","welche Argumente aus der Verhandlung zählen.")+sel("pro","Welches Argument aus der Verhandlung wiegt für dich am schwersten?")+sel("con","Welches Argument musst du trotzdem ernst nehmen?")+auf(2,"Begründe","dein Urteil.")+`
 <label for="zwar">Zwar spricht gegen mein Urteil, dass …</label><textarea id="zwar" data-f="zwar">${esc(u.zwar)}</textarea>
 <label for="schwer">Schwerer wiegt jedoch, dass …</label><textarea id="schwer" data-f="schwer">${esc(u.schwer)}</textarea>
-<label for="frei">Die menschliche Freiheit überzeugt als Antwort auf die Theodizeefrage insofern, als …</label><textarea id="frei" data-f="frei">${esc(u.frei)}</textarea>
+<label for="frei">Was kann die menschliche Freiheit am Leid erklären, und was nicht?</label><textarea id="frei" data-f="frei">${esc(u.frei)}</textarea>
 ${btn("prot","","Urteil verkünden","cta")}<p id="fehlt" class="sm" role="alert" style="font-weight:700;margin-top:.75rem"></p>`:"")},
 protokoll(){const u=S.u,arg=k=>{const r=k.slice(0,-1);return ROLLEN[r].n+": "+ROLLEN[r].r[+k.slice(-1)].b};
 return h1("Verhandlungsprotokoll")+`<div class="prot"><p class="satz">${URTEILE[u.w].t}</p><p>${S.ein==u.w?"Du bleibst bei deinem vorläufigen Urteil.":"Dein vorläufiges Urteil lautete: „"+URTEILE[S.ein].t+"“ Du hast es geändert."}</p>
-<section><h3>Begründung</h3><p class="pre">Zwar spricht gegen mein Urteil, dass ${esc(u.zwar)}</p><p class="pre">Schwerer wiegt jedoch, dass ${esc(u.schwer)}</p><p class="pre">Die menschliche Freiheit überzeugt als Antwort auf die Theodizeefrage insofern, als ${esc(u.frei)}</p><p><b>Preis des Urteils:</b> ${URTEILE[u.w].p}</p></section>
+<section><h3>Begründung</h3><p class="pre">Zwar spricht gegen mein Urteil, dass ${esc(u.zwar)}</p><p class="pre">Schwerer wiegt jedoch, dass ${esc(u.schwer)}</p><p class="pre"><b>Zur menschlichen Freiheit:</b> ${esc(u.frei)}</p><p><b>Preis des Urteils:</b> ${URTEILE[u.w].p}</p></section>
 <section><h3>Abwägung</h3><p>Am schwersten wiegt: ${arg(u.pro)}</p><p>Ernst zu nehmen bleibt: ${arg(u.con)}</p></section>
-${Object.keys(S.log).filter(r=>S.log[r].length).map(r=>`<section><h3>Argumente von ${ROLLEN[r].n}</h3><ul>${S.log[r].map((x,i)=>{const q=ROLLEN[r].r[i];return `<li><b>Behauptung:</b> ${q.b} <b>Begründung:</b> ${q.gr[0][0]} <b>Beleg:</b> ${KARTEN[x.k][0]}</li>`}).join("")}</ul></section>`).join("")}</div>`+
+${Object.keys(S.log).filter(r=>S.log[r].length).map(r=>`<section><h3>Argumente von ${ROLLEN[r].n}</h3><ul>${S.log[r].map(x=>{const q=ROLLEN[r].r[x.i];return `<li><b>Behauptung:</b> ${q.b} <b>Begründung:</b> ${q.gr[0][0]} <b>Beleg:</b> ${KARTEN[x.k][0]}</li>`}).join("")}</ul></section>`).join("")}</div>`+
 `<div class="noprint"><div class="row" style="margin-top:2rem">${btn("copy","","Protokoll kopieren","cta")}${btn("print","","Drucken oder als PDF sichern","sec")}${btn("go","urteil","Urteil überarbeiten","sec")}${btn("reset","","Neu beginnen","sec")}</div><p id="info" role="status" class="sm" style="margin-top:.75rem"></p></div>`}
 };
-const TEILE=[["Eröffnung",["start"]],["Zeugen",["zeugen"]],["Gutachten",["gutachter"]],["Verhandlung",["jonas","rolle","runde","ende"]],["Urteil",["urteil","protokoll"]]];
+const TEILE=[["Eröffnung",["start"]],["Zeugen",["zeugen"]],["Gutachten",["sara","gutachter","haertetest"]],["Verhandlung",["jonas","rolle","akte","runde","ende"]],["Urteil",["urteil","protokoll"]]];
 function render(top){save();document.getElementById("nav").innerHTML=TEILE.map(([t,v],i)=>`<li${v.includes(S.v)?' aria-current="step"':i<TEILE.findIndex(x=>x[1].includes(S.v))?' class="war"':""}><i>${i+1}</i><span>${t}</span></li>`).join("");app.innerHTML=V[S.v]();if(top){scrollTo(0,0);const h=app.querySelector("h1");h&&h.focus({preventScroll:true})}}
-const go=v=>{S.v=v;S.i=0;S.cur={};render(true)};
+const LISTE={zeugen:()=>ZEUGEN,gutachter:()=>GUTACHTER,runde:()=>ROLLEN[S.role].r};
+const go=v=>{S.v=v;S.cur={};S.t={};S.q=LISTE[v]?LISTE[v]().map((_,i)=>i):[];S.i=0;for(const k in S.mal)if(k.startsWith(v))delete S.mal[k];render(true)};
+/* Prüfregeln: [Feld, richtig?, Hilfe] */
+const REGEL={
+ zeugen(t){const z=ZEUGEN[S.i];return [["art",t.art==z.art,"<b>Zur Art:</b> "+z.ta],["akte",t.akte==z.akte||t.akte==z.auch,"<b>Zur Aussage:</b> "+z.tk]]},
+ gutachter(t){const z=GUTACHTER[S.i];return [["satz",z.b.includes(+t.satz),"<b>Zum Satz:</b> Er sagt noch nicht, wie Gott in das Leben eingreift. Suche den Satz, der Gottes Handeln beschreibt."],["m",t.m==z.m,"<b>Zum Modell:</b> "+z.tm[t.m]]]},
+ haertetest(t){return Object.keys(FRAGEN).map(k=>["f"+k,t["f"+k]==k,""])}
+};
+/* Zweiter Fehler: Der Einwand geht an die Gegenseite und wird wiederholt */
+const fehler=msg=>{const c=S.cur;c.f=(c.f||0)+1;if(c.f<2)return;c.verl=msg;c.fertig=true;S.mal["runde"+S.i]=S.mal["runde"+S.i]||1;S.log[S.role]=S.log[S.role].filter(x=>x.i!=S.i);render(true);return 1};
 const A={
  ein(v){S.ein=v},uw(v){S.u.w=v},go(v){go(v);return 1},
- zart(v){S.z[S.i]={art:v}},zakte(v){S.z[S.i].akte=v},gm(v){S.g[S.i]={m:v}},gf(v){S.g[S.i].f=v},
- rolle(v){S.role=v;S.log[v]=[];go("runde");return 1},
- karte(k){const q=ROLLEN[S.role].r[S.i],c=S.cur;c.n=(c.n||0)+1;c.k=k;c.halb=false;
-  if(q.gut[k]){c.ok=true;c.msg=q.gut[k];c.kp=c.n==1?2:1}
-  else if(q.ok[k]){c.halb=true;c.msg="<b>"+KARTEN[k][0]+":</b> "+q.ok[k];c.roh=q.ok[k];(c.weg=c.weg||[]).push(k)}
-  else{c.msg="<b>"+KARTEN[k][0]+"</b> passt hier nicht. "+((q.nix||{})[k]||"")+" "+q.tipp;(c.weg=c.weg||[]).push(k)}},
- bleib(){const c=S.cur;c.ok=true;c.kp=1;c.msg=c.roh},
- grund(k){const q=ROLLEN[S.role].r[S.i],c=S.cur;if(k=="0"){const f=(c.gweg||[]).length;c.p=c.kp+Math.max(0,2-f);c.fertig=true;c.gmsg="";S.log[S.role].push({k:c.k,p:c.p})}else{(c.gweg=c.gweg||[]).push(k);c.gmsg=q.gr[k][1]}},
- weiter(){const n={zeugen:[ZEUGEN.length,"gutachter"],gutachter:[GUTACHTER.length,"jonas"],runde:[4,"ende"]}[S.v];if(S.i<n[0]-1){S.i++;S.cur={};render(true)}else go(n[1]);return 1},
+ sara(v){S.sara=v},
+ tipp(v){const [f,k]=v.split(":");S.t[f]=k;S.t.hilfe=null},
+ pruef(){const t=S.t,e=REGEL[S.v](t);t.ok=t.ok||{};t.weg=t.weg||{};t.hilfe=[];t.falsch=[];
+  for(const [f,gut,tip] of e){if(gut)t.ok[f]=true;else{if(S.v!="haertetest")(t.weg[f]=t.weg[f]||[]).push(t[f]);delete t[f];t.falsch.push(f.slice(1));t.hilfe.push(tip)}}
+  if(t.hilfe.length)t.fehl=true;else t.fertig=true},
+ rolle(v){S.role=v;S.log[v]=[];for(const k of ["pro","con"])if((S.u[k]||"").startsWith(v))S.u[k]="";go("akte");return 1},
+ los(){go("runde");return 1},da(){S.cur.da=true;render(true);return 1},
+ karte(k){const q=ROLLEN[S.role].r[S.i],c=S.cur;c.k=k;c.halb=false;
+  if(q.gut[k]){c.ok=true;c.msg=q.gut[k];c.kp=(c.weg||[]).length?1:2;render(true);return 1}
+  (c.weg=c.weg||[]).push(k);
+  if(q.ok[k]){c.halb=true;c.msg="<b>"+KARTEN[k][0]+":</b> "+q.ok[k];c.roh=q.ok[k]}
+  else{c.msg="<b>"+KARTEN[k][0]+"</b> passt hier nicht. "+((q.nix||{})[k]||"")+" "+q.tipp;return fehler(c.msg)}},
+ bleib(){const c=S.cur;c.ok=true;c.kp=1;c.msg=c.roh;render(true);return 1},
+ grund(k){const q=ROLLEN[S.role].r[S.i],c=S.cur;if(k!="0"){(c.gweg=c.gweg||[]).push(k);c.gmsg=q.gr[k][1];return fehler(c.gmsg)}
+  c.p=c.kp+(c.gweg?1:2);if(S.mal["runde"+S.i])c.p=Math.min(2,c.p);c.fertig=true;S.log[S.role].push({i:S.i,k:c.k,p:c.p});render(true);return 1},
+ weiter(){const nach={zeugen:"sara",gutachter:"haertetest",runde:"ende"}[S.v],k=S.v+S.i,i=S.q.shift();
+  if(S.t.fehl||S.cur.verl){S.q.push(i);S.mal[k]=(S.mal[k]||0)+1}
+  if(S.q.length){S.i=S.q[0];S.cur={};S.t={};render(true)}else go(nach);return 1},
  prot(){const f=["pro","con","zwar","schwer","frei"].filter(k=>!(S.u[k]||"").trim());if(f.length){document.getElementById("fehlt").textContent="Fülle bitte noch alle Felder aus, bevor du das Urteil verkündest.";document.getElementById(f[0]).focus();return 1}go("protokoll");return 1},
  copy(){const t=app.querySelector(".prot").innerText,i=document.getElementById("info"),nein=()=>{i.textContent="Kopieren wird hier nicht unterstützt. Markiere den Text oder nutze „Drucken“."};if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{i.textContent="Das Protokoll ist kopiert. Du kannst es jetzt einfügen."},nein);else nein();return 1},
  print(){print();return 1},
@@ -292,7 +348,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.d
  /* Fokus und Blick zur neuen Rückmeldung führen */
  const f=[...app.querySelectorAll(".fb")].pop(),same=app.querySelector(`[data-a="${a}"][data-v="${v}"]:not(:disabled)`);
  if(same)same.focus({preventScroll:true});else if(f){f.tabIndex=-1;f.focus({preventScroll:true})}
- const ziel=["ein","uw"].includes(a)?null:f||[...app.querySelectorAll("h2")].pop();if(ziel)ziel.scrollIntoView({block:"nearest"});
+ const ziel=["ein","uw","tipp"].includes(a)?null:a=="sara"?app.querySelector(".cta"):f||[...app.querySelectorAll("h2")].pop();if(ziel)ziel.scrollIntoView({block:"nearest"});
 });
 app.addEventListener("input",e=>{const f=e.target.dataset.f;if(f){S.u[f]=e.target.value;save()}});
 render();
