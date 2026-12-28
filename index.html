@@ -268,12 +268,12 @@ function triLauf(svg,ziel){const von=triPos,t0=performance.now();if(ruhig())retu
  const f=t=>{if(!svg.isConnected)return;const x=Math.max(0,Math.min(1,(t-t0)/520)),e=x==1?1:1-Math.pow(2,-9*x)*Math.cos(x*7);triMale(svg,Object.fromEntries(Object.keys(ziel).map(k=>[k,ziel[k].map((z,i)=>von[k][i]+(z-von[k][i])*e)])));if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const KETTE=(()=>{const box=(x,y,w,t,u,c="")=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="66"/><text class="k" x="${x+w/2}" y="${y+28}">${t}</text><text x="${x+w/2}" y="${y+50}">${u}</text>`;
 return `<svg class="kette" viewBox="-1 30 1002 312" role="img" aria-label="Fährunglück, kaum Überlebenschance. In Todesangst betet Sara und verspricht Gott, armen Kranken zu helfen. Kurz darauf wird sie gerettet, als Einzige. Danach bietet ihr eine Klinik eine Stelle an. Nun stehen Versprechen und eigenes Leben gegeneinander.">
-${box(0,34,190,"Fährunglück","kaum Überlebenschance")}${F(190,67,270,67)}<text class="w" x="229" y="55">Todesangst</text>
-${box(270,34,190,"Gebet","Versprechen an Gott","v o")}${F(460,67,540,67)}<text class="w" x="499" y="55">kurz darauf</text>
-${box(540,34,190,"Rettung","als einzige Überlebende")}${F(730,67,810,67)}<text class="w" x="769" y="55">zu Hause</text>
-${box(810,34,190,"Angebot","Stelle in guter Klinik")}
-${F(365,100,365,232)}<text class="w" x="372" y="172" style="text-anchor:start">bindet sie?</text>${F(905,100,905,232)}<text class="w" x="898" y="172" style="text-anchor:end">ermöglicht</text>
-<path class="o d" d="M590 100 C580 145 510 150 470 108"/>${F(478,117,466,103,"o")}<text class="w" x="545" y="162">Hat Gott sie erhört?</text>
+${box(0,34,166,"Fährunglück","Lebensgefahr")}${F(166,67,278,67)}<text class="w" x="219" y="55">Todesangst</text>
+${box(278,34,166,"Gebet","Versprechen an Gott","v o")}${F(444,67,556,67)}<text class="w" x="497" y="55">kurz darauf</text>
+${box(556,34,166,"Rettung","als Einzige")}${F(722,67,834,67)}<text class="w" x="775" y="55">zu Hause</text>
+${box(834,34,166,"Angebot","Stelle in guter Klinik")}
+${F(361,100,361,232)}<text class="w" x="370" y="190" style="text-anchor:start">bindet sie?</text>${F(917,100,917,232)}<text class="w" x="908" y="172" style="text-anchor:end">ermöglicht</text>
+<path class="o d" d="M639 100 C630 160 440 160 425 112"/>${F(425.5,113,422,102,"o")}<text class="w" x="535" y="168">Hat Gott sie erhört?</text>
 ${box(230,232,270,"Versprechen halten","zu einer Hilfsorganisation gehen","v o")}${box(730,232,270,"Eigenes Leben","Klinik und Hochzeit")}
 ${F(615,265,505,265)}${F(615,265,725,265)}<text class="k" x="615" y="248" style="fill:var(--oliv)">Sara</text>${P(615,290,.95)}</svg>`})();
 /* ========== SPIEL ========== */
